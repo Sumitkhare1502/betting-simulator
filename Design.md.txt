@@ -1,0 +1,58 @@
+# Virtual Betting Simulator – Data Design
+
+## 1. Money Flow Principle
+- No direct balance updates
+- All money movements recorded in ledger
+- Balance = SUM(credits - debits)
+
+---
+
+## 2. User
+Fields:
+- id
+- email
+- password_hash
+- created_at
+
+---
+
+## 3. Wallet Ledger
+Fields:
+- id
+- user_id
+- type (CREDIT / DEBIT)
+- amount
+- reason
+- created_at
+
+---
+
+## 4. Event
+Fields:
+- id
+- name
+- sport
+- status (LIVE / CLOSED)
+
+---
+
+## 5. Bet
+Fields:
+- id
+- user_id
+- event_id
+- stake
+- odds
+- potential_win
+- status (OPEN / WON / LOST)
+
+
+
+
+## Important Rules
+- Wallet balance is never stored in DB
+- Balance is always calculated from ledger
+- Bets create a DEBIT entry at placement
+- Bet settlement creates CREDIT (win) or nothing (loss)
+- All money movements must be traceable
+
