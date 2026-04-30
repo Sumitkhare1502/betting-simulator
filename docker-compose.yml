@@ -1,6 +1,9 @@
+version: '3.8'
+
 services:
   mongo:
     image: mongo:6
+    container_name: mongo
     ports:
       - "27017:27017"
     volumes:
@@ -8,19 +11,26 @@ services:
 
   backend:
     build: ./backend
+    container_name: backend
     ports:
       - "5000:5000"
-    depends_on:
-      - mongo
     environment:
       - MONGO_URI=mongodb://mongo:27017/betting
+    depends_on:
+      - mongo
+    restart: always
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        - REACT_APP_API_URL=http://backend:5000
+    container_name: frontend
     ports:
-      - "3000:3000"
+      - "3000:80"
     depends_on:
       - backend
+    restart: always
 
 volumes:
   mongo-data:
